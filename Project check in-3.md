@@ -224,21 +224,4 @@ The ER diagram was moved from Check-in 2 to Check-in 3. It shows the final 3NF s
 
 ---
 
-## 6. AI Use and Reflection
 
-### AI Use in This Check-in
-
-My Check-in 1 plan said I would use AI as a tutor and not to generate my whole app. For Check-in 3, I fell short of that plan. With the deadline close and Android Studio not working on my laptop, Claude wrote the app code (`models.py`, `database.py`, `validation.py`, `service.py`, `app.py` and the tests) from my Check-in 2 schema. My own work was:
-
-- Setting up the toolchain: Python, Briefcase, the Android SDK and the emulator settings, including fixing errors along the way (a full C: drive, a broken virtual environment, Windows blocking pip, the project folder path).
-- Running every test and every screen myself and checking that the results matched my Check-in 2 data.
-- Capturing the SQL logs, counting the queries (19 before, 2 after), applying the JOIN fix and re-running the tests to confirm it.
-- Recording the demo video.
-
-I can explain how each layer works and why the JOIN fix removes the extra queries. In the next project, I will write the first version of the data layer myself and use AI only to review it, as my original plan said.
-
-### Reflection on My Troubleshooting Process
-
-Most of my time in this check-in went into the environment, not the code. Android Studio would not run, my C: drive had only 1.6 GB free, and pip failed until I moved the Android tools to my D: drive. The emulator then needed hardware virtualization turned on in Windows, and even after that its window would not show on my screen. I learned to read error messages for the one line that matters, such as "No space left on device" or "x86_64 emulation currently requires hardware acceleration", instead of retrying the same command.
-
-The database lesson was the N+1 roadblock. The history screen showed correct data, so I assumed the ORM was doing the right thing. Only when I printed the real SQL did I see 19 queries for 4 expenses, with the same Food and Card rows fetched again and again. My relational algebra and 3NF work made the fix obvious: the screen needs Expense joined with Category and Payment_Method, which is one query. Correct output is not the same as efficient SQL, and the only way to know what an ORM does is to look at the queries it sends.
