@@ -103,7 +103,7 @@ The database tests insert bad rows directly through the ORM, skipping the app's 
 
 ## 3. Testing and Demo Video
 
-**Demo video:** PASTE_YOUR_VIDEO_LINK_HERE
+**Demo video:https://youtu.be/UGb60DhEvKY
 
 The video follows the test cases below in order, starting from the Check-in 2 sample data (Latte, Bus top-up, Lunch).
 
